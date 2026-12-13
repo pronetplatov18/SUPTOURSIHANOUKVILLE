@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SUP-SERFING SIHANOUKVILLE | Визуальный прототип Landing Page</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Montserrat & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300..900;1,300..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sand: '#D9A36B',
+                        peach: '#F8D9C9',
+                        turquoise: '#68B9B3',
+                        deepsea: '#164B5B',
+                        milk: '#F2F5F3',
+                        amberAccent: '#F39A16',
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        heading: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Glassmorphism custom styling matching reference photo */
+        .glass-card {
+            background: rgba(22, 75, 91, 0.45);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+        }
+        .glass-card-light {
+            background: rgba(242, 245, 243, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 10px 30px rgba(22, 75, 91, 0.15);
+        }
+        .glass-nav {
+            background: rgba(22, 75, 91, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+        }
+        .text-shadow-hero {
+            text-shadow: 0 4px 20px rgba(0,0,0,0.6), 0 2px 4px rgba(0,0,0,0.4);
+        }
+        .btn-orange-glow {
+            background: linear-gradient(135deg, #F39A16 0%, #D9A36B 100%);
+            box-shadow: 0 4px 20px rgba(243, 154, 22, 0.4);
+            transition: all 0.3s ease;
+        }
+        .btn-orange-glow:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(243, 154, 22, 0.6);
+        }
+        /* Device Viewport Mode */
+        .viewport-mobile { max-width: 390px; margin: 2rem auto; border-radius: 40px; border: 12px solid #0f172a; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); overflow-x: hidden; }
+        .viewport-tablet { max-width: 768px; margin: 2rem auto; border-radius: 24px; border: 12px solid #0f172a; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); overflow-x: hidden; }
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #164B5B; }
+        ::-webkit-scrollbar-thumb { background: #68B9B3; border-radius: 4px; }
+    </style>
+</head>
+<body class="bg-slate-950 font-sans text-slate-100 min-h-screen antialiased selection:bg-amberAccent selection:text-white">
+
+    <!-- TOP TOOLBAR: Viewport Mode Switcher & Prototype Info -->
+    <div class="bg-slate-900 border-b border-slate-800 text-xs py-2 px-4 sticky top-0 z-50 flex flex-wrap justify-between items-center gap-2">
+        <div class="flex items-center space-x-2">
+            <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-amberAccent/20 text-amberAccent border border-amberAccent/30">
+                <i class="fa-solid fa-layer-group mr-1.5"></i>Прототип Tilda T3
+            </span>
+            <span class="text-slate-400 hidden sm:inline">SUP-SERFING SIHANOUKVILLE • Камбоджа</span>
+        </div>
+
+        <!-- Viewport Mode Buttons -->
+        <div class="flex items-center space-x-1 bg-slate-800 p-1 rounded-lg border border-slate-700">
+            <button onclick="setViewport('desktop')" id="vp-desktop" class="px-2.5 py-1 rounded text-white bg-deepsea font-medium transition flex items-center gap-1.5">
+                <i class="fa-solid fa-desktop text-xs"></i><span class="hidden md:inline">Desktop</span>
+            </button>
+            <button onclick="setViewport('tablet')" id="vp-tablet" class="px-2.5 py-1 rounded text-slate-400 hover:text-white font-medium transition flex items-center gap-1.5">
+                <i class="fa-solid fa-tablet-screen-button text-xs"></i><span class="hidden md:inline">Tablet</span>
+            </button>
+            <button onclick="setViewport('mobile')" id="vp-mobile" class="px-2.5 py-1 rounded text-slate-400 hover:text-white font-medium transition flex items-center gap-1.5">
+                <i class="fa-solid fa-mobile-screen text-xs"></i><span class="hidden md:inline">Mobile</span>
+            </button>
+        </div>
+
+        <!-- Language Switcher -->
+        <div class="flex items-center space-x-1 text-xs">
+            <button onclick="toggleLang('ru')" id="lang-ru" class="px-2 py-1 font-bold text-amberAccent underline">RU</button>
+            <span class="text-slate-600">|</span>
+            <button onclick="toggleLang('en')" id="lang-en" class="px-2 py-1 text-slate-400 hover:text-white">EN</button>
+        </div>
+    </div>
+
+    <!-- MAIN WRAPPER CONTAINER (Supports viewport resizing) -->
+    <div id="site-container" class="transition-all duration-300 bg-deepsea relative">
+
+        <!-- HEADER & NAVIGATION -->
+        <header class="sticky top-0 z-40 glass-nav transition-all">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex justify-between items-center">
+                <!-- Logo -->
+                <a href="#hero" class="flex items-center space-x-3 group">
+                    <div class="w-10 h-10 rounded-full bg-amberAccent/20 border border-amberAccent flex items-center justify-center text-amberAccent group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-water text-lg"></i>
+                    </div>
+                    <div>
+                        <div class="font-heading font-black text-white text-base leading-tight tracking-wider">SUP-SERFING</div>
+                        <div class="text-[10px] text-peach tracking-widest font-semibold uppercase">SIHANOUKVILLE</div>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav Links -->
+                <nav class="hidden lg:flex items-center space-x-6 text-xs font-semibold tracking-wider text-slate-200">
+                    <a href="#hero" class="hover:text-amberAccent transition" data-key="nav-home">ГЛАВНАЯ</a>
+                    <a href="#about" class="hover:text-amberAccent transition" data-key="nav-about">ОБ SUP</a>
+                    <a href="#services" class="hover:text-amberAccent transition" data-key="nav-services">УСЛУГИ</a>
+                    <a href="#gallery" class="hover:text-amberAccent transition" data-key="nav-gallery">ГАЛЕРЕЯ</a>
+                    <a href="#safety" class="hover:text-amberAccent transition" data-key="nav-safety">БЕЗОПАСНОСТЬ</a>
+                    <a href="#contacts" class="hover:text-amberAccent transition" data-key="nav-contacts">КОНТАКТЫ</a>
+                </nav>
+
+                <!-- Book Header Button -->
+                <div class="flex items-center space-x-3">
+                    <a href="#booking" class="btn-orange-glow text-white text-xs font-bold px-4 py-2.5 rounded-full uppercase tracking-wider flex items-center gap-2">
+                        <i class="fa-regular fa-calendar-check text-sm"></i>
+                        <span data-key="btn-book-header">ЗАБРОНИРОВАТЬ</span>
+                    </a>
+                    
+                    <!-- Mobile Hamburger Toggle -->
+                    <button onclick="toggleMobileMenu()" class="lg:hidden text-white text-xl p-2 focus:outline-none">
+                        <i id="menu-icon" class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Nav Dropdown -->
+            <div id="mobile-menu" class="hidden lg:hidden bg-deepsea/95 backdrop-blur-xl border-t border-white/10 px-6 py-4 space-y-3 text-sm font-semibold text-slate-200">
+                <a href="#hero" onclick="toggleMobileMenu()" class="block py-1 hover:text-amberAccent" data-key="nav-home">ГЛАВНАЯ</a>
+                <a href="#about" onclick="toggleMobileMenu()" class="block py-1 hover:text-amberAccent" data-key="nav-about">ОБ SUP</a>
+                <a href="#services" onclick="toggleMobileMenu()" class="block py-1 hover:text-amberAccent" data-key="nav-services">УСЛУГИ И ПРАЙС</a>
+                <a href="#gallery" onclick="toggleMobileMenu()" class="block py-1 hover:text-amberAccent" data-key="nav-gallery">ГАЛЕРЕЯ</a>
+                <a href="#safety" onclick="toggleMobileMenu()" class="block py-1 hover:text-amberAccent" data-key="nav-safety">БЕЗОПАСНОСТЬ</a>
+                <a href="#contacts" onclick="toggleMobileMenu()" class="block py-1 hover:text-amberAccent" data-key="nav-contacts">КОНТАКТЫ</a>
+            </div>
+        </header>
+
+        <!-- BLOCK 01: HERO SECTION -->
+        <section id="hero" class="relative min-h-[92vh] flex items-center justify-center overflow-hidden py-20 px-4">
+            <!-- Background Image with Tropical Sunset / Ocean -->
+            <div class="absolute inset-0 z-0">
+                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=2000&q=80" alt="Sihanoukville Tropical Beach Sunset" class="w-full h-full object-cover object-center transform scale-105 filter brightness-90">
+                <!-- Tropical Sunset Gradient Overlay matching reference -->
+                <div class="absolute inset-0 bg-gradient-to-b from-deepsea/60 via-deepsea/40 to-deepsea/90"></div>
+            </div>
+
+            <div class="relative z-10 max-w-4xl mx-auto text-center space-y-6">
+                <!-- Tagline Badge -->
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-deepsea/60 border border-sand/40 backdrop-blur-md text-sand font-bold text-xs sm:text-sm uppercase tracking-widest text-shadow-hero">
+                    <i class="fa-solid fa-location-dot text-amberAccent"></i>
+                    <span data-key="hero-tag">СИАНУКВИЛЬ • МОРЕ • ПРИКЛЮЧЕНИЯ</span>
+                </div>
+
+                <!-- Main Title -->
+                <h1 class="font-heading font-black text-4xl sm:text-6xl md:text-7xl text-white tracking-tight uppercase leading-none text-shadow-hero">
+                    SUP-SERFING
+                    <span class="block text-2xl sm:text-4xl md:text-5xl text-peach font-extrabold mt-2 tracking-widest">SIHANOUKVILLE</span>
+                </h1>
+
+                <!-- Subtitle / Slogan -->
+                <p class="text-lg sm:text-2xl text-milk font-light max-w-2xl mx-auto text-shadow-hero italic" data-key="hero-slogan">
+                    «Открой Сиануквиль с другой стороны»
+                </p>
+
+                <!-- Hero CTA Button -->
+                <div class="pt-6">
+                    <a href="#services" class="inline-flex items-center gap-3 btn-orange-glow text-white font-bold text-sm sm:text-base px-8 py-4 rounded-full uppercase tracking-wider shadow-2xl">
+                        <span data-key="hero-btn">ВЫБРАТЬ ПРОГУЛКУ</span>
+                        <i class="fa-solid fa-chevron-down animate-bounce text-sm"></i>
+                    </a>
+                </div>
+
+                <!-- Floating Advantage Badges (Desktop) -->
+                <div class="pt-12 grid grid-cols-3 gap-4 max-w-3xl mx-auto text-left text-xs text-white/90 font-medium">
+                    <div class="glass-card p-3 rounded-xl flex items-center space-x-3">
+                        <i class="fa-solid fa-sun text-amberAccent text-xl shrink-0"></i>
+                        <span data-key="hero-badge-1">Рассветы в океане</span>
+                    </div>
+                    <div class="glass-card p-3 rounded-xl flex items-center space-x-3">
+                        <i class="fa-solid fa-shield-halved text-turquoise text-xl shrink-0"></i>
+                        <span data-key="hero-badge-2">Безопасное снаряжение</span>
+                    </div>
+                    <div class="glass-card p-3 rounded-xl flex items-center space-x-3">
+                        <i class="fa-solid fa-camera text-peach text-xl shrink-0"></i>
+                        <span data-key="hero-badge-3">Фотосессия в подарок</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BLOCK 02: ABOUT SECTION -->
+        <section id="about" class="py-20 px-4 sm:px-6 lg:px-8 bg-slate-900/60 relative overflow-hidden border-t border-white/10">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center space-y-3 mb-14">
+                    <h2 class="font-heading font-black text-2xl sm:text-4xl text-white uppercase tracking-wide" data-key="about-title">
+                        МОРЕ БЛИЖЕ, ЧЕМ КАЖЕТСЯ
+                    </h2>
+                </div>
+
+                <div class="glass-card p-6 sm:p-10 rounded-2xl mb-12 text-center sm:text-left text-slate-200 leading-relaxed text-base sm:text-lg">
+                    <p data-key="about-text">
+                        SUP-серфинг — это возможность увидеть побережье Сиануквиля с воды, насладиться спокойствием моря, исследовать живописные места и встретить рассвет вдали от городской суеты. Подходит как для начинающих, так и для тех, кто уже уверенно стоит на доске.
+                    </p>
+                </div>
+
+                <!-- 3 Key Features -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="glass-card p-6 rounded-2xl hover:border-amberAccent/50 transition duration-300 space-y-3 text-center sm:text-left">
+                        <div class="w-12 h-12 rounded-xl bg-amberAccent/20 border border-amberAccent/40 flex items-center justify-center text-amberAccent text-xl mb-4 mx-auto sm:mx-0">
+                            <i class="fa-solid fa-route"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-lg text-white" data-key="feat-1-title">Красивые маршруты</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed" data-key="feat-1-desc">
+                            Живописные тропические пейзажи, тихие лагуны и острова Сиануквиля.
+                        </p>
+                    </div>
+
+                    <div class="glass-card p-6 rounded-2xl hover:border-turquoise/50 transition duration-300 space-y-3 text-center sm:text-left">
+                        <div class="w-12 h-12 rounded-xl bg-turquoise/20 border border-turquoise/40 flex items-center justify-center text-turquoise text-xl mb-4 mx-auto sm:mx-0">
+                            <i class="fa-solid fa-person-swimming"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-lg text-white" data-key="feat-2-title">Активный отдых</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed" data-key="feat-2-desc">
+                            Легкая и приятная физическая нагрузка на открытом морском воздухе.
+                        </p>
+                    </div>
+
+                    <div class="glass-card p-6 rounded-2xl hover:border-peach/50 transition duration-300 space-y-3 text-center sm:text-left">
+                        <div class="w-12 h-12 rounded-xl bg-peach/20 border border-peach/40 flex items-center justify-center text-peach text-xl mb-4 mx-auto sm:mx-0">
+                            <i class="fa-solid fa-cloud-sun"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-lg text-white" data-key="feat-3-title">Магия Рассвета</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed" data-key="feat-3-desc">
+                            Эксклюзивная возможность встретить первые лучи солнца в открытом море.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BLOCK 03: SERVICES & PRICING (MATCHING REFERENCE IMAGE EXACTLY) -->
+        <!-- BLOCK 03: SERVICES & PRICING -->
+        <section id="services" class="relative py-20 px-4 sm:px-6 lg:px-8 overflow-hidden">
+            <!-- Background Image mimicking the prompt's provided reference layout -->
+            <div class="absolute inset-0 z-0">
+                <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=2000&q=80" alt="SUP Paddleboard in crystal ocean" class="w-full h-full object-cover filter brightness-75">
+                <div class="absolute inset-0 bg-gradient-to-b from-deepsea/90 via-deepsea/70 to-deepsea/95"></div>
+            </div>
+
+            <div class="relative z-10 max-w-4xl mx-auto space-y-8">
+                
+                <!-- Section Header in Reference Style -->
+                <div class="text-center space-y-2">
+                    <h2 class="font-heading font-black text-3xl sm:text-5xl text-white uppercase tracking-wider text-shadow-hero" data-key="serv-title">
+                        УСЛУГИ SUP-СЕРФИНГА
+                    </h2>
+                </div>
+
+                <!-- CARD 1: Tour "Sunrise Magic" -->
+                <div class="glass-card p-6 sm:p-8 rounded-3xl border border-white/30 space-y-4 hover:border-amberAccent transition">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b border-white/15 pb-4">
+                        <div>
+                            <h3 class="font-heading font-extrabold text-xl sm:text-2xl text-white" data-key="s1-title">
+                                Тур «Магия Рассвета» <span class="text-sm font-normal text-peach">(2 часа, 06:30 - 08:30)</span>
+                            </h3>
+                        </div>
+                        <div class="text-3xl font-black text-amberAccent font-heading">$25</div>
+                    </div>
+                    
+                    <div class="text-sm text-slate-200 space-y-2">
+                        <p class="font-semibold text-milk" data-key="s1-inc-title">В стоимость входит:</p>
+                        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-slate-300">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-amberAccent"></i> Премиум-SUP доска</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-amberAccent"></i> Подробный инструктаж</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-amberAccent"></i> Сопровождение гида</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-amberAccent"></i> Сочные фото на воде</li>
+                        </ul>
+                    </div>
+
+                    <div class="pt-2 flex justify-end">
+                        <button onclick="selectServiceAndBook('Тур «Магия Рассвета» ($25)')" class="btn-orange-glow text-white text-xs font-bold px-6 py-3 rounded-full uppercase tracking-wider flex items-center gap-2">
+                            <span data-key="btn-book">ЗАБРОНИРОВАТЬ</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- CARD 2: Daytime Guided Tour -->
+                <div class="glass-card p-6 sm:p-8 rounded-3xl border border-white/30 space-y-4 hover:border-amberAccent transition">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b border-white/15 pb-4">
+                        <div>
+                            <h3 class="font-heading font-extrabold text-xl sm:text-2xl text-white" data-key="s2-title">
+                                Дневной экскурсионный тур <span class="text-sm font-normal text-peach">(2 часа)</span>
+                            </h3>
+                        </div>
+                        <div class="text-3xl font-black text-amberAccent font-heading">$20</div>
+                    </div>
+
+                    <p class="text-sm text-slate-300 leading-relaxed" data-key="s2-desc">
+                        Прогулка вдоль живописных пляжей побережья Сиануквиля в сопровождении гида.
+                    </p>
+
+                    <div class="pt-2 flex justify-end">
+                        <button onclick="selectServiceAndBook('Дневной экскурсионный тур ($20)')" class="btn-orange-glow text-white text-xs font-bold px-6 py-3 rounded-full uppercase tracking-wider flex items-center gap-2">
+                            <span data-key="btn-book">ЗАБРОНИРОВАТЬ</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- CARD 3: Hourly Rental (Reference Style) -->
+                <div class="glass-card p-6 sm:p-8 rounded-3xl border border-white/30 space-y-6">
+                    <div class="border-b border-white/15 pb-3">
+                        <h3 class="font-heading font-extrabold text-xl sm:text-2xl text-white" data-key="s3-title">
+                            Почасовая аренда <span class="text-sm font-normal text-peach">(Самостоятельное катание)</span>
+                        </h3>
+                    </div>
+
+                    <!-- Price Pills Grid (Exact Reference Replica) -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="bg-milk/90 rounded-2xl p-4 text-center text-deepsea shadow-lg border border-white">
+                            <div class="text-xs font-bold text-slate-600 uppercase" data-key="r-1h">1 час</div>
+                            <div class="text-2xl font-black text-deepsea font-heading mt-1">$8</div>
+                        </div>
+                        <div class="bg-milk/90 rounded-2xl p-4 text-center text-deepsea shadow-lg border border-white">
+                            <div class="text-xs font-bold text-slate-600 uppercase" data-key="r-4h">Полдня (4ч)</div>
+                            <div class="text-2xl font-black text-deepsea font-heading mt-1">$25</div>
+                        </div>
+                        <div class="bg-milk/90 rounded-2xl p-4 text-center text-deepsea shadow-lg border border-white">
+                            <div class="text-xs font-bold text-slate-600 uppercase" data-key="r-day">Целый день</div>
+                            <div class="text-2xl font-black text-deepsea font-heading mt-1">$45</div>
+                        </div>
+                    </div>
+
+                    <div class="text-xs sm:text-sm text-slate-200 space-y-2 pt-2">
+                        <p class="font-bold text-milk" data-key="r-kit">В комплекте:</p>
+                        <p class="text-slate-300 leading-relaxed" data-key="r-kit-desc">
+                            SUP-доска, регулируемое весло, страховочный лиш, спасательный жилет и водонепроницаемый чехол для телефона.
+                        </p>
+                    </div>
+
+                    <div class="pt-2 flex justify-end">
+                        <button onclick="selectServiceAndBook('Почасовая аренда (Самостоятельно)')" class="btn-orange-glow text-white text-xs font-bold px-6 py-3 rounded-full uppercase tracking-wider flex items-center gap-2">
+                            <span data-key="btn-book">ЗАБРОНИРОВАТЬ</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- BLOCK 04: PHOTO GALLERY -->
+        <section id="gallery" class="py-20 px-4 sm:px-6 lg:px-8 bg-slate-900/80 border-t border-white/10">
+            <div class="max-w-6xl mx-auto space-y-10">
+                <div class="text-center space-y-2">
+                    <h2 class="font-heading font-black text-3xl sm:text-4xl text-white uppercase tracking-wide" data-key="gal-title">
+                        НАШ МИР — ЭТО МОРЕ
+                    </h2>
+                </div>
+
+                <!-- Grid of 6 High Quality Tropical SUP Photos -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Photo 1 -->
+                    <div onclick="openLightbox('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80', 'Рассвет на SUP в Сиануквиле')" class="group relative h-64 rounded-2xl overflow-hidden cursor-pointer border border-white/20 glass-card">
+                        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-deepsea/90 via-transparent opacity-0 group-hover:opacity-100 transition flex items-end p-4">
+                            <span class="text-xs font-semibold text-white"><i class="fa-solid fa-magnifying-glass-plus mr-2 text-amberAccent"></i>Рассвет на SUP</span>
+                        </div>
+                    </div>
+                    <!-- Photo 2 -->
+                    <div onclick="openLightbox('https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=80', 'Прогулка по бирюзовому морю')" class="group relative h-64 rounded-2xl overflow-hidden cursor-pointer border border-white/20 glass-card">
+                        <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-deepsea/90 via-transparent opacity-0 group-hover:opacity-100 transition flex items-end p-4">
+                            <span class="text-xs font-semibold text-white"><i class="fa-solid fa-magnifying-glass-plus mr-2 text-amberAccent"></i>Бирюзовое море</span>
+                        </div>
+                    </div>
+                    <!-- Photo 3 -->
+                    <div onclick="openLightbox('https://images.unsplash.com/photo-1506929562872-bb421503ef21?auto=format&fit=crop&w=1200&q=80', 'Тропический берег и пальмы')" class="group relative h-64 rounded-2xl overflow-hidden cursor-pointer border border-white/20 glass-card">
+                        <img src="https://images.unsplash.com/photo-1506929562872-bb421503ef21?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-deepsea/90 via-transparent opacity-0 group-hover:opacity-100 transition flex items-end p-4">
+                            <span class="text-xs font-semibold text-white"><i class="fa-solid fa-magnifying-glass-plus mr-2 text-amberAccent"></i>Побережье Сиануквиля</span>
+                        </div>
+                    </div>
+                    <!-- Photo 4 -->
+                    <div onclick="openLightbox('https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=1200&q=80', 'Группа на экскурсии')" class="group relative h-64 rounded-2xl overflow-hidden cursor-pointer border border-white/20 glass-card">
+                        <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-deepsea/90 via-transparent opacity-0 group-hover:opacity-100 transition flex items-end p-4">
+                            <span class="text-xs font-semibold text-white"><i class="fa-solid fa-magnifying-glass-plus mr-2 text-amberAccent"></i>Командные туры</span>
+                        </div>
+                    </div>
+                    <!-- Photo 5 -->
+                    <div onclick="openLightbox('https://images.unsplash.com/photo-1502680390469-be75c86b636f?auto=format&fit=crop&w=1200&q=80', 'Премиальное SUP оборудование')" class="group relative h-64 rounded-2xl overflow-hidden cursor-pointer border border-white/20 glass-card">
+                        <img src="https://images.unsplash.com/photo-1502680390469-be75c86b636f?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-deepsea/90 via-transparent opacity-0 group-hover:opacity-100 transition flex items-end p-4">
+                            <span class="text-xs font-semibold text-white"><i class="fa-solid fa-magnifying-glass-plus mr-2 text-amberAccent"></i>SUP Оборудование</span>
+                        </div>
+                    </div>
+                    <!-- Photo 6 -->
+                    <div onclick="openLightbox('https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?auto=format&fit=crop&w=1200&q=80', 'Острова и лагуны')" class="group relative h-64 rounded-2xl overflow-hidden cursor-pointer border border-white/20 glass-card">
+                        <img src="https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-deepsea/90 via-transparent opacity-0 group-hover:opacity-100 transition flex items-end p-4">
+                            <span class="text-xs font-semibold text-white"><i class="fa-solid fa-magnifying-glass-plus mr-2 text-amberAccent"></i>Островные споты</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BLOCK 05: SAFETY & CONDITIONS -->
+        <section id="safety" class="py-20 px-4 sm:px-6 lg:px-8 relative overflow-hidden bg-deepsea">
+            <div class="max-w-5xl mx-auto space-y-12">
+                <div class="text-center space-y-2">
+                    <h2 class="font-heading font-black text-2xl sm:text-4xl text-white uppercase tracking-wide" data-key="safe-title">
+                        ТВОЯ БЕЗОПАСНОСТЬ — НАШ ПРИОРИТЕТ
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="glass-card p-6 rounded-2xl space-y-3">
+                        <i class="fa-solid fa-clipboard-check text-amberAccent text-2xl"></i>
+                        <h3 class="font-heading font-bold text-white text-base" data-key="s-c1-t">Инструктаж</h3>
+                        <p class="text-slate-300 text-xs leading-relaxed" data-key="s-c1-d">Подробный вводный курс по технике безопасности и базовым навыкам гребли перед каждым выходом.</p>
+                    </div>
+
+                    <div class="glass-card p-6 rounded-2xl space-y-3">
+                        <i class="fa-solid fa-vest-patches text-turquoise text-2xl"></i>
+                        <h3 class="font-heading font-bold text-white text-base" data-key="s-c2-t">Спасательные жилеты</h3>
+                        <p class="text-slate-300 text-xs leading-relaxed" data-key="s-c2-d">Предоставление сертифицированных удобных спасательных жилетов для взрослых и детей.</p>
+                    </div>
+
+                    <div class="glass-card p-6 rounded-2xl space-y-3">
+                        <i class="fa-solid fa-dharmachakra text-peach text-2xl"></i>
+                        <h3 class="font-heading font-bold text-white text-base" data-key="s-c3-t">Надежное оборудование</h3>
+                        <p class="text-slate-300 text-xs leading-relaxed" data-key="s-c3-d">Современные премиальные доски, прочные лиши и легкие весла в идеальном техническом состоянии.</p>
+                    </div>
+
+                    <div class="glass-card p-6 rounded-2xl space-y-3">
+                        <i class="fa-solid fa-user-shield text-amberAccent text-2xl"></i>
+                        <h3 class="font-heading font-bold text-white text-base" data-key="s-c4-t">Сопровождение гида</h3>
+                        <p class="text-slate-300 text-xs leading-relaxed" data-key="s-c4-d">Опытный инструктор всегда находится рядом на экскурсионных маршрутах и держит связи.</p>
+                    </div>
+
+                    <div class="glass-card p-6 rounded-2xl space-y-3 sm:col-span-2 lg:col-span-2">
+                        <i class="fa-solid fa-cloud-bolt text-turquoise text-2xl"></i>
+                        <h3 class="font-heading font-bold text-white text-base" data-key="s-c5-t">Мониторинг погоды</h3>
+                        <p class="text-slate-300 text-xs leading-relaxed" data-key="s-c5-d">Мы тщательно отслеживаем волнение моря и ветровую обстановку. Выход на воду осуществляется только при благоприятных и безопасных условиях.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BLOCK 06: BOOKING & FEEDBACK FORM -->
+        <section id="booking" class="py-20 px-4 sm:px-6 lg:px-8 bg-slate-900/90 relative border-t border-white/10">
+            <div class="max-w-3xl mx-auto space-y-8">
+                <div class="text-center space-y-2">
+                    <h2 class="font-heading font-black text-3xl sm:text-4xl text-white uppercase tracking-wide" data-key="form-title">
+                        ЗАБРОНИРУЙ СВОЁ ПРИКЛЮЧЕНИЕ
+                    </h2>
+                    <p class="text-slate-300 text-sm max-w-lg mx-auto" data-key="form-desc">
+                        Оставь заявку, и мы свяжемся с тобой в течение 10 минут для уточнения деталей прогулки.
+                    </p>
+                </div>
+
+                <!-- Functional Glassmorphism Booking Form -->
+                <form id="sup-booking-form" onsubmit="handleFormSubmit(event)" class="glass-card p-6 sm:p-10 rounded-3xl space-y-5 border border-white/20">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        
+                        <!-- 1. Name -->
+                        <div>
+                            <label class="block text-xs font-bold text-slate-200 mb-1.5 uppercase" data-key="f-label-name">Ваше Имя *</label>
+                            <input type="text" required placeholder="Александр" class="w-full bg-slate-900/80 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amberAccent transition">
+                        </div>
+
+                        <!-- 2. Phone / Telegram -->
+                        <div>
+                            <label class="block text-xs font-bold text-slate-200 mb-1.5 uppercase" data-key="f-label-contact">Телефон / Telegram / WhatsApp *</label>
+                            <input type="text" required placeholder="+855 ... или @username" class="w-full bg-slate-900/80 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amberAccent transition">
+                        </div>
+
+                        <!-- 3. Service Selector -->
+                        <div>
+                            <label class="block text-xs font-bold text-slate-200 mb-1.5 uppercase" data-key="f-label-service">Выбор услуги</label>
+                            <select id="service-select" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amberAccent transition">
+                                <option value="Тур «Магия Рассвета» ($25)">Тур «Магия Рассвета» ($25)</option>
+                                <option value="Дневной экскурсионный тур ($20)">Дневной экскурсионный тур ($20)</option>
+                                <option value="Почасовая аренда (1ч - $8)">Почасовая аренда (1 час - $8)</option>
+                                <option value="Почасовая аренда (4ч - $25)">Почасовая аренда (4 часа - $25)</option>
+                                <option value="Аренда на целый день ($45)">Аренда на целый день ($45)</option>
+                            </select>
+                        </div>
+
+                        <!-- 4. Date -->
+                        <div>
+                            <label class="block text-xs font-bold text-slate-200 mb-1.5 uppercase" data-key="f-label-date">Желаемая дата</label>
+                            <input type="date" required class="w-full bg-slate-900/80 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amberAccent transition">
+                        </div>
+
+                    </div>
+
+                    <!-- 5. Participants count -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-200 mb-1.5 uppercase" data-key="f-label-count">Количество участников</label>
+                        <select class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amberAccent transition">
+                            <option>1 человек</option>
+                            <option>2 человека</option>
+                            <option>3-4 человека</option>
+                            <option>5+ человек (группа)</option>
+                        </select>
+                    </div>
+
+                    <!-- 6. Comment -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-200 mb-1.5 uppercase" data-key="f-label-comment">Дополнительный комментарий</label>
+                        <textarea rows="3" placeholder="Нужен ли трансфер или детский жилет?" class="w-full bg-slate-900/80 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amberAccent transition"></textarea>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="w-full btn-orange-glow text-white font-extrabold text-sm py-4 rounded-xl uppercase tracking-wider shadow-xl flex items-center justify-center gap-2">
+                        <i class="fa-paper-plane fa-solid"></i>
+                        <span data-key="f-btn-submit">ОТПРАВИТЬ ЗАЯВКУ</span>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- BLOCK 07: FOOTER & CONTACTS -->
+        <footer id="contacts" class="bg-deepsea border-t border-white/15 text-white py-16 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10">
+                
+                <!-- Brand Info -->
+                <div class="space-y-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-12 h-12 rounded-full bg-amberAccent/20 border border-amberAccent flex items-center justify-center text-amberAccent text-xl">
+                            <i class="fa-solid fa-water"></i>
+                        </div>
+                        <div>
+                            <div class="font-heading font-black text-xl text-white tracking-wider">SUP-SERFING</div>
+                            <div class="text-xs text-peach tracking-widest font-semibold uppercase">SIHANOUKVILLE • CAMBODIA</div>
+                        </div>
+                    </div>
+                    <p class="text-slate-300 text-xs sm:text-sm leading-relaxed max-w-sm" data-key="footer-desc">
+                        Премиальные прогулки на SUP-досках, рассветные туры и аренда качественного снаряжения в Сиануквиле.
+                    </p>
+                </div>
+
+                <!-- Clickable Contacts -->
+                <div class="space-y-4">
+                    <h3 class="font-heading font-bold text-amberAccent uppercase tracking-widest text-xs" data-key="footer-contact-title">
+                        СВЯЗАТЬСЯ С НАМИ
+                    </h3>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-medium">
+                        <!-- Phone -->
+                        <a href="tel:+855016448097" class="glass-card p-3 rounded-xl flex items-center space-x-3 hover:border-amberAccent transition">
+                            <i class="fa-solid fa-phone text-amberAccent text-base"></i>
+                            <div>
+                                <div class="text-[10px] text-slate-400">Телефон</div>
+                                <div class="text-white font-bold">+855 016 448 097</div>
+                            </div>
+                        </a>
+
+                        <!-- Telegram -->
+                        <a href="https://t.me/sup_sihanoukville" target="_blank" class="glass-card p-3 rounded-xl flex items-center space-x-3 hover:border-amberAccent transition">
+                            <i class="fa-brands fa-telegram text-amberAccent text-base"></i>
+                            <div>
+                                <div class="text-[10px] text-slate-400">Telegram</div>
+                                <div class="text-white font-bold">t.me/sup_sihanoukville</div>
+                            </div>
+                        </a>
+
+                        <!-- WhatsApp -->
+                        <a href="https://wa.me/qr/FTGHYI24RDLLJ1" target="_blank" class="glass-card p-3 rounded-xl flex items-center space-x-3 hover:border-amberAccent transition">
+                            <i class="fa-brands fa-whatsapp text-amberAccent text-base"></i>
+                            <div>
+                                <div class="text-[10px] text-slate-400">WhatsApp</div>
+                                <div class="text-white font-bold">Открыть чат</div>
+                            </div>
+                        </a>
+
+                        <!-- Email -->
+                        <a href="mailto:supsihanoukville@gmail.com" class="glass-card p-3 rounded-xl flex items-center space-x-3 hover:border-amberAccent transition">
+                            <i class="fa-solid fa-envelope text-amberAccent text-base"></i>
+                            <div>
+                                <div class="text-[10px] text-slate-400">Email</div>
+                                <div class="text-white font-bold break-all">supsihanoukville@gmail.com</div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Copyright Divider -->
+            <div class="mt-12 pt-6 border-t border-white/10 text-center text-[11px] text-slate-400 tracking-wider">
+                © 2026 SUP-SERFING SIHANOUKVILLE. ALL RIGHTS RESERVED.
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- LIGHTBOX MODAL FOR GALLERY -->
+    <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-md flex items-center justify-center p-4" onclick="closeLightbox()">
+        <div class="relative max-w-4xl w-full" onclick="event.stopPropagation()">
+            <button onclick="closeLightbox()" class="absolute -top-12 right-0 text-white text-2xl hover:text-amberAccent">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <img id="lightbox-img" src="" class="w-full max-h-[80vh] object-contain rounded-xl border border-white/20 shadow-2xl">
+            <p id="lightbox-caption" class="text-center text-sm text-slate-200 mt-3 font-medium"></p>
+        </div>
+    </div>
+
+    <!-- SUCCESS TOAST NOTIFICATION -->
+    <div id="toast-success" class="fixed bottom-6 right-6 z-50 hidden glass-card-light border-l-4 border-amberAccent p-4 rounded-xl shadow-2xl max-w-md text-slate-900">
+        <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 rounded-full bg-emerald-500 text-white flex items-center justify-center text-lg shrink-0">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <div>
+                <h4 class="font-bold text-sm text-slate-900">Заявка успешно отправлена!</h4>
+                <p class="text-xs text-slate-600 mt-0.5">Организатор свяжется с вами в ближайшее время в Telegram / WhatsApp.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- INTERACTIVE JAVASCRIPT LOGIC -->
+    <script>
+        // Dictionary for Multilingual Toggle (RU / EN)
+        const translations = {
+            ru: {
+                "nav-home": "ГЛАВНАЯ", "nav-about": "ОБ SUP", "nav-services": "УСЛУГИ", "nav-gallery": "ГАЛЕРЕЯ", "nav-safety": "БЕЗОПАСНОСТЬ", "nav-contacts": "КОНТАКТЫ",
+                "btn-book-header": "ЗАБРОНИРОВАТЬ",
+                "hero-tag": "СИАНУКВИЛЬ • МОРЕ • ПРИКЛЮЧЕНИЯ",
+                "hero-slogan": "«Открой Сиануквиль с другой стороны»",
+                "hero-btn": "ВЫБРАТЬ ПРОГУЛКУ",
+                "hero-badge-1": "Рассветы в океане", "hero-badge-2": "Безопасное снаряжение", "hero-badge-3": "Фотосессия в подарок",
+                "about-sub": "О ПРИКЛЮЧЕНИИ", "about-title": "МОРЕ БЛИЖЕ, ЧЕМ КАЖЕТСЯ",
+                "about-text": "SUP-серфинг — это возможность увидеть побережье Сиануквиля с воды, насладиться спокойствием моря, исследовать живописные места и встретить рассвет вдали от городской суеты. Подходит как для начинающих, так и для тех, кто уже уверенно стоит на доске.",
+                "feat-1-title": "Красивые маршруты", "feat-1-desc": "Живописные тропические пейзажи, тихие лагуны и острова Сиануквиля.",
+                "feat-2-title": "Активный отдых", "feat-2-desc": "Легкая и приятная физическая нагрузка на открытом морском воздухе.",
+                "feat-3-title": "Магия Рассвета", "feat-3-desc": "Эксклюзивная возможность встретить первые лучи солнца в открытом море.",
+                "serv-title": "УСЛУГИ SUP-СЕРФИНГА",
+                "btn-book": "ЗАБРОНИРОВАТЬ",
+                "gal-sub": "ГАЛЕРЕЯ", "gal-title": "НАШ МИР — ЭТО МОРЕ",
+                "safe-sub": "СТАНДАРТЫ КАЧЕСТВА", "safe-title": "ТВОЯ БЕЗОПАСНОСТЬ — НАШ ПРИОРИТЕТ",
+                "form-sub": "ОНЛАЙН ЗАЯВКА", "form-title": "ЗАБРОНИРУЙ СВОЁ ПРИКЛЮЧЕНИЕ",
+                "f-btn-submit": "ОТПРАВИТЬ ЗАЯВКУ"
+            },
+            en: {
+                "nav-home": "HOME", "nav-about": "ABOUT", "nav-services": "SERVICES", "nav-gallery": "GALLERY", "nav-safety": "SAFETY", "nav-contacts": "CONTACTS",
+                "btn-book-header": "BOOK NOW",
+                "hero-tag": "SIHANOUKVILLE • SEA • ADVENTURES",
+                "hero-slogan": "«Discover Sihanoukville from a new horizon»",
+                "hero-btn": "EXPLORE TOURS",
+                "hero-badge-1": "Ocean Sunrises", "hero-badge-2": "Safety Gear", "hero-badge-3": "Free Photo Session",
+                "about-sub": "ABOUT THE ADVENTURE", "about-title": "THE SEA IS CLOSER THAN IT SEEMS",
+                "about-text": "SUP surfing is your chance to admire the coast of Sihanoukville from the water, enjoy serene sea breeze, explore picturesque islands, and greet sunrise away from city noise. Suitable for both beginners and experienced paddlers.",
+                "feat-1-title": "Scenic Routes", "feat-1-desc": "Picturesque tropical landscapes, quiet lagoons and islands.",
+                "feat-2-title": "Active Outdoor Recreation", "feat-2-desc": "Fun physical activity on fresh sea ocean air.",
+                "feat-3-title": "Sunrise Magic", "feat-3-desc": "Exclusive opportunity to catch the first sun rays in open water.",
+                "serv-title": "SUP SURFING SERVICES",
+                "btn-book": "BOOK NOW",
+                "gal-sub": "GALLERY", "gal-title": "OUR WORLD IS THE SEA",
+                "safe-sub": "QUALITY STANDARDS", "safe-title": "YOUR SAFETY IS OUR PRIORITY",
+                "form-sub": "ONLINE BOOKING", "form-title": "BOOK YOUR ADVENTURE",
+                "f-btn-submit": "SUBMIT REQUEST"
+            }
+        };
+
+        let currentLang = 'ru';
+
+        function toggleLang(lang) {
+            currentLang = lang;
+            document.querySelectorAll('[data-key]').forEach(el => {
+                const key = el.getAttribute('data-key');
+                if (translations[lang] && translations[lang][key]) {
+                    el.innerText = translations[lang][key];
+                }
+            });
+
+            // Toggle language buttons style
+            if(lang === 'ru') {
+                document.getElementById('lang-ru').className = "px-2 py-1 font-bold text-amberAccent underline";
+                document.getElementById('lang-en').className = "px-2 py-1 text-slate-400 hover:text-white";
+            } else {
+                document.getElementById('lang-en').className = "px-2 py-1 font-bold text-amberAccent underline";
+                document.getElementById('lang-ru').className = "px-2 py-1 text-slate-400 hover:text-white";
+            }
+        }
+
+        // Viewport Switcher (Desktop / Tablet / Mobile frame)
+        function setViewport(mode) {
+            const container = document.getElementById('site-container');
+            const btns = ['desktop', 'tablet', 'mobile'];
+
+            btns.forEach(b => {
+                const btn = document.getElementById(`vp-${b}`);
+                if (b === mode) {
+                    btn.className = "px-2.5 py-1 rounded text-white bg-deepsea font-medium transition flex items-center gap-1.5";
+                } else {
+                    btn.className = "px-2.5 py-1 rounded text-slate-400 hover:text-white font-medium transition flex items-center gap-1.5";
+                }
+            });
+
+            container.classList.remove('viewport-mobile', 'viewport-tablet');
+            if (mode === 'mobile') {
+                container.classList.add('viewport-mobile');
+            } else if (mode === 'tablet') {
+                container.classList.add('viewport-tablet');
+            }
+        }
+
+        // Mobile Hamburger Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+            menu.classList.toggle('hidden');
+            if (menu.classList.contains('hidden')) {
+                icon.className = "fa-solid fa-bars";
+            } else {
+                icon.className = "fa-solid fa-xmark";
+            }
+        }
+
+        // Auto-select service in form and smooth scroll to booking
+        function selectServiceAndBook(serviceName) {
+            const select = document.getElementById('service-select');
+            for (let option of select.options) {
+                if (option.value.includes(serviceName) || serviceName.includes(option.value.split(' ')[0])) {
+                    option.selected = true;
+                    break;
+                }
+            }
+            document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Lightbox functionality
+        function openLightbox(src, caption) {
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox-caption').innerText = caption;
+            document.getElementById('lightbox-modal').classList.remove('hidden');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox-modal').classList.add('hidden');
+        }
+
+        // Form submission simulation
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const toast = document.getElementById('toast-success');
+            toast.classList.remove('hidden');
+
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 5000);
+
+            document.getElementById('sup-booking-form').reset();
+        }
+    </script>
+</body>
+</html>
